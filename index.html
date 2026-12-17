@@ -2623,7 +2623,7 @@ kbd{font-family:inherit;min-width:24px;height:24px;padding:0 6px;display:inline-
 const DEFAULT_CFG = { sheetId:"1J4wB_uJUi5igKAEazMI437rXEzpxMkHW7O_V2YlkJRk", pattern:"Prospect {MMM} {YYYY}", lookback:12, sheets:"", refresh:60, revenueSheet:"Input Revenue", revenueCsv:"", apiKey:"",
   adsSheetId:"1ClBl0lhTd0m4jP1byK74vwBTfEC6YlS_0_hcKut7d54", adsGid:"58728027",
   leadSheetId:"1eyXa8lptdwx5sTyzxTOYzEKPNYSy1-L8c1urkzdKVsQ",
-  campFiles:"ONE – Nose=12W6CM9w_a6ja1LtUoXxi_XySZNYvJnYd7YApzvivOww|ONE – Main=1bl3hVYuNlaNv1S57CFwnCXV3musT4CCMObrHxqSGKio=จมูก|ONE – Facelift=1sXmsmsbKY1MYkDS3dSSDq_cv0NUcEAKxoxI-plsrDSU",
+  campFiles:"ONE – Nose=12W6CM9w_a6ja1LtUoXxi_XySZNYvJnYd7YApzvivOww|ONE – Main=1bl3hVYuNlaNv1S57CFwnCXV3musT4CCMObrHxqSGKio=จมูก|ONE – Facelift=1sXmsmsbKY1MYkDS3dSSDq_cv0NUcEAKxoxI-plsrDSU|ONE – Breast=1U7gOk-YqX672zaPvnXy_VckHaToufGzRy-Ducf7YRtM",
   leadSheets:"ONE Clinic  Surgery|เสริมจมูก by ONE Surgery|ดึงหน้า Facelift by ONE Surgery|เสริมหน้าอก ทำนม by ONE Surgery" };
 let CFG = {...DEFAULT_CFG};
 try{ Object.assign(CFG, JSON.parse(localStorage.getItem("pd_cfg")||"{}")); }catch(e){}
@@ -6662,7 +6662,10 @@ async function fetchCamp(mcp){
   for(const f of files){
     const months = [];
     if(mcp){
-      const map = await loadWorkbookMcp(mcp, f.id);
+      // one file that cannot be opened must not hide the other accounts
+      let map = null;
+      try{ map = await loadWorkbookMcp(mcp, f.id); }catch(e){ if(e && e.code && !["tool_error","MCP_FILE"].includes(e.code) && mcpState(e.code) !== "MCP_RETRY") throw e; }
+      if(!map){ out.push({...f, months:[], note:"เปิดไฟล์ไม่ได้", err:true}); continue; }
       for(const [tab, rows] of Object.entries(map)){ const m = only(f, parseCampSheet(rows, tab)); if(m && m.camps.length) months.push(m); }
     }else{
       // published page: try one tab per month (named like "ส.ค. 2026") from Jan 2026 to this month
@@ -6769,7 +6772,7 @@ function renderCamp(){
     return;
   }
   const accs = S.camp; if(!accs.length) return;
-  if(!accs.some(a => a.name === S.cpAcc)) S.cpAcc = accs[0].name;
+  if(!accs.some(a => a.name === S.cpAcc)) S.cpAcc = (accs.find(a => a.months.length) || accs[0]).name;
   const acc = accs.find(a => a.name === S.cpAcc), PGC = ["#5e662d", "#8a6a43", "#356e6b", "#b5654a", "#7d5a8a"];
   $("#cpAcc").innerHTML = accs.map((a, i) => `<button data-a="${esc(a.name)}" class="${a.name === S.cpAcc ? "on" : ""}" style="--pc:${PGC[i % PGC.length]}"><i></i>${esc(a.name)} <small>${a.months.length} เดือน${a.note ? " · " + esc(a.note) : ""}</small></button>`).join("");
   $$("#cpAcc button").forEach(b => b.onclick = () => { S.cpAcc = b.dataset.a; S.cpMonth = null; renderCamp(); });
