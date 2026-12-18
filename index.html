@@ -1113,6 +1113,123 @@ body[data-page="customers"] #presetSeg button[data-p="3m"]{display:none}
 .cphead .chic{width:32px;height:32px;border-radius:10px;background:var(--soft);display:grid;place-items:center}
 .cphead > b{font-size:16px;font-weight:600}
 .cphead .hint{margin-left:auto;font-size:12px;color:var(--muted)}
+/* Campaign Quality report (16:9 slides, fixed light print colours) */
+.cpexp{margin-left:4px;display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--p1);color:#fff;font:inherit;font-size:13px;font-weight:500;cursor:pointer}
+.cpexp:hover{filter:brightness(1.08)}
+#rpModal{position:fixed;inset:0;z-index:200;background:rgba(30,28,22,.72);display:none;flex-direction:column;backdrop-filter:blur(3px)}
+#rpModal.on{display:flex}
+.rpbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 18px;background:#fbf8ef;color:#26251f;border-bottom:1px solid #e6e0cf}
+.rpbar b{font-weight:600;font-size:15px}
+.rpotp{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 18px;background:#f3eedf;color:#26251f;border-bottom:1px solid #e6e0cf}
+.rpotp[hidden]{display:none}.rpotp .ob{display:flex;flex-direction:column;margin-right:auto;min-width:0}.rpotp .ob b{font-weight:600}.rpotp .ob span{font-size:12.5px;color:#7b7566}
+.rpotp input{font:inherit;font-size:18px;letter-spacing:.3em;width:170px;padding:7px 12px;border-radius:10px;border:1px solid #d9d2bd;background:#fff;color:#26251f;text-align:center}
+.rpotp .om{flex-basis:100%;font-size:13px;color:#4f7a2e;min-height:1em}.rpotp .om.bad{color:#a2452a}
+.rpseg{display:inline-flex;background:#efe9d8;border-radius:999px;padding:3px}.rpseg button{border:0;background:none;font:inherit;font-size:13px;padding:7px 14px;border-radius:999px;color:#5c584c;cursor:pointer;min-height:34px}
+.rpseg button.on{background:#fff;color:#26251f;font-weight:500;box-shadow:0 1px 3px rgba(0,0,0,.12)}.rpbar #rpInfo{color:#7b7566;font-size:13px;flex:1;min-width:0}
+.rpbtn{padding:8px 16px;border-radius:999px;border:1px solid #d9d2bd;background:#fff;color:#26251f;font:inherit;font-size:13px;cursor:pointer;min-height:38px}
+.rpbtn.pri{background:#5e662d;border-color:#5e662d;color:#fff;font-weight:500}.rpbtn:disabled{opacity:.7;cursor:progress}
+.rpview{flex:1;overflow:auto;padding:20px 16px 40px;display:flex;flex-direction:column;align-items:center;gap:18px}
+.rpw{flex:none;position:relative;overflow:hidden;border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.rpsc{position:absolute;left:0;top:0;transform-origin:0 0}
+.rpstage{position:fixed;left:0;top:0;z-index:-1;width:1600px;height:900px;pointer-events:none}
+.rps{width:1600px;height:900px;position:relative;overflow:hidden;background:#fbf8ef;color:#26251f;padding:56px 72px 70px;display:flex;flex-direction:column;
+  font-family:"Kanit","Sukhumvit Set","Noto Sans Thai",system-ui,sans-serif;font-weight:300;font-size:20px;line-height:1.4}
+.rps *{box-sizing:border-box}
+.rps b{font-weight:500}.rps small{font-size:.8em}
+.rps .hd{margin-bottom:26px}.rps .hd .k{font-size:17px;color:#7b7566}
+.rps h2{font-size:42px;font-weight:500;line-height:1.1;margin:6px 0 0}.rps h2 small{font-size:22px;color:#7b7566;font-weight:300}
+.rps .sb{margin:8px 0 0;font-size:18px;color:#7b7566}
+.rps .pf{position:absolute;left:72px;right:72px;bottom:26px;display:flex;justify-content:space-between;font-size:14px;color:#9a9484;border-top:1px solid #e6e0cf;padding-top:10px}
+.rps .r{text-align:right}.rps .c{color:#4f7a2e}.rps .p{color:#3f6f9e}
+.rps .qb{display:flex;border-radius:6px;overflow:hidden;background:#eee8d8;width:100%}
+.rps .qb i{display:flex;align-items:center;justify-content:center;color:#fff;font-style:normal;font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden}
+.rps .qb0{display:flex;align-items:center;font-size:14px;color:#9a9484;border:1px dashed #d9d2bd;border-radius:6px;padding:0 10px}
+.rps .ib{display:flex;align-items:center;gap:10px;min-width:0}.rps .ibt{flex:1;min-width:0;height:12px}.rps .ibt i{display:block;height:12px;border-radius:6px;background:#b8b39f;min-width:4px}.rps .ib b{flex:none}
+.rps .ib b{font-size:19px}
+.rps .rtg{display:inline-block;font-style:normal;color:#fff;border-radius:5px;padding:0 8px;font-size:13px;margin-right:6px;line-height:22px}
+/* cover */
+.rps.first{background:#26291b;color:#f4f0e2;padding:0}
+.rps.first .pf{color:#8f907a;border-color:#3d4130}
+.rps .cv{display:grid;grid-template-columns:520px 1fr;height:100%}
+.rps .cvl{background:#5e662d;padding:72px 56px;display:flex;flex-direction:column}
+.rps .cvl .k{font-size:18px;color:#dfe3c4}.rps .cvl h1{font-size:64px;font-weight:500;line-height:1.05;margin:16px 0 28px;color:#fff}
+.rps .cvl .who{font-size:34px;font-weight:500;color:#fff}.rps .cvl .per{font-size:24px;color:#eef0dc;margin-top:6px}
+.rps .cvl .cvsrc{margin-top:auto;margin-bottom:40px;font-size:15px;color:#d5d9b8;line-height:1.6}
+.rps .cvr{padding:64px 64px 80px;display:flex;flex-direction:column;gap:30px}
+.rps .tls{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+.rps .tl{grid-column:span 3}.rps .tl:nth-child(-n+3){grid-column:span 4}
+.rps .tl{background:#33372a;border-radius:14px;padding:16px 18px;border-top:4px solid var(--c)}
+.rps .tl .lb{font-size:15px;color:#c9c8b4}.rps .tl .v{font-size:40px;font-weight:500;line-height:1.15;color:#fff}
+.rps .tl .s{font-size:14px;color:#a9a893}.rps .tl .dl{margin-top:6px;font-size:14px;color:#a9a893}
+.rps .d{font-weight:500;padding:1px 8px;border-radius:999px;font-size:14px}
+.rps .d.u{background:rgba(120,170,80,.22);color:#a8d48a}.rps .d.w{background:rgba(220,120,90,.22);color:#f0a58c}.rps .d.z{background:rgba(255,255,255,.1);color:#c9c8b4}
+.rps .fd{background:#fbf8ef;color:#26251f;border-radius:16px;padding:22px 28px;flex:1}
+.rps .fd .ft{font-size:22px;font-weight:500;margin-bottom:6px}
+.rps .ov{background:#fbf8ef;color:#26251f;border-radius:16px;padding:26px 30px;flex:1}
+.rps .ov .ft{font-size:24px;font-weight:500;margin-bottom:12px}.rps .ov .ft small{font-size:14px;color:#7b7566;font-weight:300;margin-left:10px}
+.rps .cv.cvo{grid-template-columns:400px 1fr}.rps .cvo .cvl{padding:72px 44px}.rps .cvo .cvr{padding:56px 48px 80px}
+.rps .ovh,.rps .ovr{display:grid;grid-template-columns:minmax(0,1fr) 120px 70px 150px 150px 90px 80px;gap:12px;align-items:center}
+.rps .ovh{font-size:14px;color:#9a9484;padding-bottom:8px;border-bottom:1px solid #e6e0cf}
+.rps .ovr{padding:14px 0;border-bottom:1px solid #eee8d8;font-size:19px}.rps .ovr .nm b{display:block;font-size:20px}.rps .ovr .nm small{color:#7b7566;font-size:14px}
+.rps .ovr .r b{font-weight:500}.rps .ovr .ch{display:block;margin:4px 0 0 auto;width:max-content;min-width:0}
+.rps .ovr.tot{border-bottom:0;border-top:2px solid #d9d2bd}.rps .ovr.na .na2{grid-column:2/-1;color:#9a9484;font-size:16px}
+.rps .ovn{margin-top:14px;font-size:15px;color:#7b7566}
+.rps .fd ol{margin:0;padding-left:28px}.rps .fd li{font-size:19px;margin:7px 0;line-height:1.45}.rps .fd li b{font-weight:500;color:#5e662d}
+/* lead quality */
+.rps .ql{display:grid;grid-template-columns:1.35fr 1fr;gap:40px;align-items:center}
+.rps .qbig .qb i{font-size:26px}
+.rps .qmean{padding:20px 24px;border-radius:14px;background:#f1ecdb;font-size:18px;line-height:1.55}.rps .qmean b{color:#5e662d}
+.rps .qn{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+.rps .qn div{display:grid;grid-template-columns:14px 1fr;column-gap:10px;align-items:baseline}
+.rps .qn i{width:16px;height:16px;border-radius:4px;display:block}.rps .qn b{font-size:56px;line-height:1;font-weight:400}
+.rps .qn span,.rps .qn small{grid-column:2}.rps .qn span{font-size:19px}.rps .qn small{color:#7b7566;font-size:15px}
+.rps .cmp{margin-top:40px;display:grid;gap:12px}.rps .rcr{display:grid;grid-template-columns:170px 1fr 110px;align-items:center;gap:14px;font-size:18px}
+.rps .rcr em{font-style:normal;color:#7b7566;text-align:right;font-size:16px}
+.rps .trd .tt,.rps .bx .tt{font-size:22px;font-weight:500;margin-bottom:10px}
+.rps .trd{margin-top:30px}.rps .trh,.rps .trr{display:grid;grid-template-columns:120px minmax(0,1fr) 120px 90px 210px 210px 140px 100px;gap:12px;align-items:center}
+.rps .trh,.rps .gh,.rps .cth,.rps .rsgh{font-size:14px;color:#9a9484;padding-bottom:8px;border-bottom:1px solid #e6e0cf}
+.rps .trr{padding:9px 0;border-bottom:1px solid #eee8d8;font-size:18px}.rps .trr.on{background:#f1ecdb;margin:0 -10px;padding:12px 10px;border-radius:8px}
+/* audience / funnel */
+.rps .two{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.rps .gh,.rps .gr{display:grid;grid-template-columns:170px 150px minmax(0,1fr) 64px 52px 56px;gap:12px;align-items:center}
+.rps .gr{padding:12px 0;border-bottom:1px solid #eee8d8;font-size:18px}
+.rps .gr .nm{display:grid;grid-template-columns:12px 1fr;column-gap:8px;align-items:center}.rps .gr .nm i{width:12px;height:12px;border-radius:50%}
+.rps .gr .nm small{grid-column:2;color:#7b7566;font-size:14px}
+/* campaigns */
+.rps .cth,.rps .ctr{display:grid;grid-template-columns:30px minmax(0,1fr) 170px 300px 70px 64px 64px;gap:16px;align-items:center}
+.rps .ctr{padding:11px 0;border-bottom:1px solid #eee8d8}
+.rps .ctr .no{color:#9a9484;font-size:18px}
+.rps .tib{display:flex;align-items:center;gap:12px;min-width:0}.rps .tib .ib{flex:1}
+.rps .trr .r b{font-weight:500}.rps .trr .r small{margin-left:6px;color:#7b7566;font-size:14px}
+.rps .ch{display:inline-block;font-style:normal;font-size:14px;font-weight:500;border-radius:999px;padding:1px 9px;margin-left:8px;white-space:nowrap;min-width:92px;text-align:center}
+.rps .trr>span:nth-child(3) .ch{margin-left:0;min-width:70px}
+.rps .ch.g{background:#e1edd3;color:#3f6a22}.rps .ch.b{background:#f6dfd6;color:#a2452a}.rps .ch.z{background:#eee8d8;color:#7b7566}
+.rps .qn span .ch{margin-left:4px}
+.rps .cah{display:flex;align-items:baseline;gap:10px;margin-top:18px;padding:8px 0 4px;border-bottom:2px solid #d9d2bd}.rps .cah i{width:13px;height:13px;border-radius:50%;align-self:center}.rps .cah b{font-size:22px}.rps .cah span{color:#7b7566;font-size:15px}
+.rps .ctr .nm b{display:block;font-size:17px;font-weight:400;line-height:1.3;max-height:2.6em;overflow:hidden;word-break:break-word}
+.rps .ctr .nm small{display:block;margin-top:3px;color:#7b7566;font-size:14px}
+.rps .ctr.ft{border-bottom:0;border-top:2px solid #d9d2bd;margin-top:4px}.rps .ctr.ft .nm b{font-weight:500;font-size:19px}
+/* buyers */
+.rps .rsgh,.rps .sgr{display:grid;grid-template-columns:minmax(0,1fr) 380px 150px 110px 170px;gap:16px;align-items:center}
+.rps .sgr{padding:12px 0;border-bottom:1px solid #eee8d8;font-size:18px}
+.rps .sgr .nm b{font-weight:400}.rps .sgr .nm small{color:#7b7566;margin-left:8px;font-size:14px}
+.rps .pb{display:flex;align-items:center;gap:10px}.rps .pb i{display:block;height:16px;border-radius:5px;flex:none;max-width:80%}.rps .pb b{font-size:20px}
+.rps .nt{margin-top:14px;font-size:15px;color:#7b7566}
+/* first → last */
+.rps .fl{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:start}
+.rps .fc{border-radius:14px;padding:18px 20px;background:#fff;border:1px solid #e6e0cf;border-top:5px solid #4f7a2e}
+.rps .fc.e{border-top-color:#3f6f9e}.rps .fc.b{border-top-color:#c08a3e}
+.rps .fh{display:grid;grid-template-columns:1fr auto;margin-bottom:8px}.rps .fh b{font-size:24px}.rps .fh span{color:#7b7566;font-size:16px}
+.rps .fh small{grid-column:1/-1;color:#7b7566;font-size:14px}
+.rps .fi{padding:9px 0;border-top:1px solid #eee8d8}.rps .fn{font-size:16px;line-height:1.3}
+.rps .fsub{display:flex;justify-content:space-between;font-size:14px;color:#7b7566;margin-top:2px}.rps .fsub b{font-weight:500}
+.rps .fe,.rps .emp{color:#9a9484;font-size:16px;padding:8px 0}
+/* notes */
+.rps .nts{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.rps .bx{min-width:0}.rps .nts .bx{background:#fff;border:1px solid #e6e0cf;border-radius:14px;padding:22px 26px}
+.rps dl{margin:0;display:grid;grid-template-columns:220px 1fr;gap:10px 16px;font-size:17px}.rps dt{font-weight:500}.rps dd{margin:0;color:#4a473d}
+.rps .nts ol{margin:0;padding-left:24px;font-size:17px}.rps .nts li{margin:8px 0}.rps .nts .ok{margin:14px 0 0;font-size:16px;color:#4f7a2e}
+
 .cpbar{display:flex;align-items:center;gap:10px 22px;flex-wrap:wrap;padding:8px 14px}
 .cpf1{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .cpf1 .lb{font-size:12px;color:var(--muted);font-weight:500}
@@ -2437,6 +2554,7 @@ kbd{font-family:inherit;min-width:24px;height:24px;padding:0 6px;display:inline-
           <span class="chic">🧭</span><b>Campaign Quality</b>
           <div class="pgchips" id="cpAcc"></div>
           <span class="hint" id="cpHint"></span>
+          <button class="cpexp" id="cpExport" type="button" title="สร้างรายงาน 16:9 ตามเพจ เดือน และตัวกรองที่เลือกอยู่">ส่งออกรายงาน PDF</button>
         </div>
         <div class="card cpbar">
           <div class="cpf1"><span class="lb">เดือน</span><div class="seg" id="cpMonths"><i class="thumb"></i></div></div>
@@ -2623,6 +2741,8 @@ kbd{font-family:inherit;min-width:24px;height:24px;padding:0 6px;display:inline-
 const DEFAULT_CFG = { sheetId:"1J4wB_uJUi5igKAEazMI437rXEzpxMkHW7O_V2YlkJRk", pattern:"Prospect {MMM} {YYYY}", lookback:12, sheets:"", refresh:60, revenueSheet:"Input Revenue", revenueCsv:"", apiKey:"",
   adsSheetId:"1ClBl0lhTd0m4jP1byK74vwBTfEC6YlS_0_hcKut7d54", adsGid:"58728027",
   leadSheetId:"1eyXa8lptdwx5sTyzxTOYzEKPNYSy1-L8c1urkzdKVsQ",
+  // Apps Script web app that e-mails a one-time code before a report can be exported (see otp-apps-script.gs)
+  otpUrl:"https://script.google.com/macros/s/AKfycbxs2yVoeQ-4v-uj56pqN_zV7FTHkD1RyQMl0mKTlt70qOy58X3DEj2K4AX_TeegY0bZ/exec",
   campFiles:"ONE – Nose=12W6CM9w_a6ja1LtUoXxi_XySZNYvJnYd7YApzvivOww|ONE – Main=1bl3hVYuNlaNv1S57CFwnCXV3musT4CCMObrHxqSGKio=จมูก|ONE – Facelift=1sXmsmsbKY1MYkDS3dSSDq_cv0NUcEAKxoxI-plsrDSU|ONE – Breast=1U7gOk-YqX672zaPvnXy_VckHaToufGzRy-Ducf7YRtM",
   leadSheets:"ONE Clinic  Surgery|เสริมจมูก by ONE Surgery|ดึงหน้า Facelift by ONE Surgery|เสริมหน้าอก ทำนม by ONE Surgery" };
 let CFG = {...DEFAULT_CFG};
@@ -6047,7 +6167,7 @@ function leadAdMap(){
 function renderChatShort(a, e){
   { const k = +a + "|" + +e + "|" + (S.chatPage || "") + "|" + (S.lead ? "L" : "") + "|" + [...(S._trackIds || [])].length; if(renderChatShort._src === S.chat && renderChatShort._k === k) return; renderChatShort._src = S.chat; renderChatShort._k = k; }
   if(!S.lead && !S.leadLoading){ S.leadLoading = true;   // load Lead center in the background for the ad ids
-    getMcp().then(fetchLeads).then(d => { S.lead = d; S.leadErr = ""; }).catch(err => { S.leadErr = err && err.message || "ERR"; })
+    getMcp().then(fetchLeads).then(d => { S.lead = d; S.leadAt = Date.now(); S.leadErr = ""; }).catch(err => { S.leadErr = err && err.message || "ERR"; })
       .finally(() => { S.leadLoading = false; if(S.page === "chat") renderChatShort(a, e); }); }
   const items = [];
   chatConvs().forEach(c => { if((S._trackIds || new Set()).has(c.id)) return; const r = shortRead(c, a, e); if(r && r.n <= 3) items.push(r); });
@@ -6508,7 +6628,7 @@ function renderLead(){
   if(!S.lead){
     $("#ldHint").textContent = S.leadErr ? "อ่านชีท Lead center ไม่ได้ · ตรวจว่าแชร์แบบทุกคนที่มีลิงก์" : "กำลังโหลด Lead center…";
     if(!S.leadLoading){ S.leadLoading = true;
-      getMcp().then(fetchLeads).then(d => { S.lead = d; S.leadErr = ""; }).catch(e => { S.leadErr = e && e.message || "ERR"; })
+      getMcp().then(fetchLeads).then(d => { S.lead = d; S.leadAt = Date.now(); S.leadErr = ""; }).catch(e => { S.leadErr = e && e.message || "ERR"; })
         .finally(() => { S.leadLoading = false; if(S.page === "lead") renderLead(); }); }
     return;
   }
@@ -6534,7 +6654,8 @@ function renderLead(){
   const inR = pool.filter(x => (!a || x.t >= a) && (!e || x.t < e) && (!S.ldCh || x.ch === S.ldCh));
   const rows = inR.filter(x => !S.ldSrc || x.src === S.ldSrc);
   const all = pool.length ? [new Date(Math.min(...pool.map(x => +x.t))), new Date(Math.max(...pool.map(x => +x.t)))] : null;
-  $("#ldHint").textContent = all ? `📄 ชีท Lead center 2026 · ข้อมูล ${dLabel(all[0])} – ${dLabel(all[1])}` : "ยังไม่มีข้อมูลในเพจนี้";
+  const ldAt = S.leadAt ? ` · โหลดเมื่อ ${new Date(S.leadAt).toLocaleTimeString("th-TH", {hour:"2-digit", minute:"2-digit"})} น.` : "";
+  $("#ldHint").textContent = all ? `📄 ชีท Lead center 2026 · ข้อมูล ${dLabel(all[0])} – ${dLabel(all[1])}${ldAt}` : "ยังไม่มีข้อมูลในเพจนี้";
   const N = rows.length, nAds = inR.filter(x => x.src === "Ads").length, nOrg = inR.length - nAds;
   // previous period of the same length (previous month when a month is chosen) for the % change pills
   let prev = null;
@@ -6685,6 +6806,296 @@ async function fetchCamp(mcp){
   }
   return out;
 }
+
+/* ===== Campaign Quality report: 16:9 slides → PDF ===== */
+const RP = {W:1600, H:900, Q:"#c08a3e", L:"#9a9080", C:"#4f7a2e", P:"#3f6f9e", ink:"#26251f", mut:"#7b7566", line:"#e6e0cf", bg:"#fbf8ef", acc:"#5e662d"};
+function rpLoad(src){ return new Promise((ok, no) => { if([...document.scripts].some(s => s.src === src)) return ok();
+  const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = () => no(new Error("LIB")); document.head.appendChild(s); }); }
+function rpPct(v, t, d = 0){ return t ? (v / t * 100).toFixed(d) + "%" : "-"; }
+function rpDelta(cur, prev, kind, inv){
+  const U = inv ? "w" : "u", W = inv ? "u" : "w";
+  // kind "pt": percentage points · "n": relative change of a count
+  if(prev == null || !isFinite(prev)) return "";
+  if(kind === "pt"){ const d = cur - prev; if(Math.abs(d) < .05) return `<span class="d z">เท่าเดิม</span>`; return `<span class="d ${d > 0 ? U : W}">${d > 0 ? "+" : "−"}${Math.abs(d).toFixed(1)} จุด</span>`; }
+  if(!prev) return cur ? `<span class="d u">ใหม่</span>` : "";
+  const d = (cur - prev) / prev * 100; if(Math.abs(d) < .5) return `<span class="d z">เท่าเดิม</span>`;
+  return `<span class="d ${d > 0 ? U : W}">${d > 0 ? "+" : "−"}${Math.abs(d).toFixed(0)}%</span>`;
+}
+/* one 100% bar of Qualified / Lost / Converted with % written inside when there is room */
+function rpQBar(q, l, c, h = 22){
+  const t = q + l + c; if(!t) return `<div class="qb0" style="height:${h}px">ยังไม่กรอก Lead</div>`;
+  const seg = (v, col, lb) => { const w = v / t * 100; return w ? `<i style="width:${w}%;background:${col}">${w >= 9 ? `${lb ? lb + " " : ""}${w.toFixed(0)}%` : ""}</i>` : ""; };
+  return `<div class="qb" style="height:${h}px">${seg(q, RP.Q, "")}${seg(l, RP.L, "")}${seg(c, RP.C, "")}</div>`;
+}
+/* chats as a bar on its own track + the number beside it (never overlapping, however wide the number) */
+function rpIb(v, mx, col){ return `<span class="ib"><span class="ibt"><i style="width:${(v / mx * 100).toFixed(1)}%${col ? ";background:" + col : ""}"></i></span><b>${fmtN(v)}</b></span>`; }
+/* same tagging as the page: dominant audience of the ad sets (by chats) and funnel from the campaign name */
+function rpTag(x){ const a = {}; x.sets.forEach(st => { const k = cpAudience(st.name, x.name); a[k] = (a[k] || 0) + st.ib + .001; });
+  const aud = Object.entries(a).sort((p, q) => q[1] - p[1])[0]; return {...x, aud: aud ? aud[0] : cpAudience("", x.name), mixed:Object.keys(a).length > 1, fun:cpFunnel(x.name)}; }
+/* everything one account's report needs, for month key mk ("all" = every month) and the audience / funnel filters */
+function rpData(acc, mk, af, ff){
+  const months = acc.months, sel = mk === "all" ? months : months.filter(m => m.key === mk); if(!sel.length) return null;
+  const tagCamp = rpTag, keep = x => (!af || x.aud === af) && (!ff || x.fun === ff);
+  const camps = campMerge(sel).map(rpTag).filter(keep), T = cpSum(camps), filled = sel.some(m => m.filled);
+  const idx = months.findIndex(m => m.key === mk), prevM = mk !== "all" && idx > 0 ? months[idx - 1] : null;
+  const PT = prevM ? cpSum(campMerge([prevM]).map(rpTag).filter(keep)) : null;
+  const lead = T.q + T.l + T.c, plead = PT ? PT.q + PT.l + PT.c : 0;
+  const period = mk === "all" ? `รวม ${months.length} เดือน (${keyLabel(months[0].key)} – ${keyLabel(months[months.length - 1].key)})` : keyLabel(mk);
+  const filt = [af && "Audience: " + af, ff && "Funnel: " + ff].filter(Boolean).join(" · ");
+  const grp = (key, names) => names.map(k => ({k, ...cpSum(camps.filter(x => x[key] === k))})).filter(g => g.n);
+  const GA = grp("aud", CP_AUD.map(x => x[0])), GF = grp("fun", CP_FUN.map(x => x[0]));
+  // month trend of this account (same filters)
+  const trend = months.map(m => { const t = cpSum(campMerge([m]).map(tagCamp).filter(x => (!af || x.aud === af) && (!ff || x.fun === ff))); return {key:m.key, filled:m.filled, ...t}; });
+  // buyers by targeting segment
+  const segs = new Map();
+  camps.forEach(x => x.sets.forEach(st => { const a = cpAudience(st.name, x.name), g = cpSegment(st.name, a), k = a + "|" + g;
+    if(!segs.has(k)) segs.set(k, {aud:a, seg:g, ib:0, p:0, n:0}); const o = segs.get(k); o.ib += st.ib; o.p += st.p; o.n++; }));
+  const SEG = [...segs.values()].sort((a, b) => b.p - a.p || b.ib - a.ib);
+  const flow = camps.filter(x => x.c || x.p);
+  const list = [...camps].sort((a, b) => b.lead - a.lead || b.ib - a.ib);
+  // findings, each one sentence, numbers only from the data above
+  const F = [];
+  if(lead){
+    F.push(`Lead ทั้งหมด <b>${fmtN(lead)}</b> คน · Qualified <b>${rpPct(T.q, lead, 1)}</b>${PT && plead ? ` (เดือนก่อน ${rpPct(PT.q, plead, 1)})` : ""} · Lost <b>${rpPct(T.l, lead, 1)}</b> · Converted <b>${fmtN(T.c)}</b> คน`);
+    const big = list.filter(x => x.lead >= 10), pool = big.length >= 2 ? big : list.filter(x => x.lead >= 5);
+    const bq = [...pool].sort((a, b) => b.q / b.lead - a.q / a.lead)[0], bl = [...pool].sort((a, b) => b.l / b.lead - a.l / a.lead)[0];
+    if(bq) F.push(`Qualified สูงสุด: <b>${esc(cpShort(bq.name))}</b> ${rpPct(bq.q, bq.lead, 0)} จาก ${fmtN(bq.lead)} Lead`);
+    if(bl && bl !== bq && bl.l / bl.lead >= .2) F.push(`Lost สูงสุด: <b>${esc(cpShort(bl.name))}</b> ${rpPct(bl.l, bl.lead, 0)} จาก ${fmtN(bl.lead)} Lead — ควรดูกลุ่มเป้าหมาย/ข้อความแอด`);
+    const ga = GA.filter(g => g.q + g.l + g.c >= 10).sort((a, b) => b.q / (b.q + b.l + b.c) - a.q / (a.q + a.l + a.c));
+    if(ga.length >= 2) F.push(`Audience ที่ Qualified ดีสุด: <b>${ga[0].k}</b> ${rpPct(ga[0].q, ga[0].q + ga[0].l + ga[0].c, 0)} · ต่ำสุด <b>${ga[ga.length - 1].k}</b> ${rpPct(ga[ga.length - 1].q, ga[ga.length - 1].q + ga[ga.length - 1].l + ga[ga.length - 1].c, 0)}`);
+  }else F.push(`ช่วงนี้ยังไม่ได้กรอก Qualified / Lost / Converted ในชีท · ใช้ได้เฉพาะแชทและ Purchase`);
+  const sp = SEG.filter(o => o.p);
+  F.push(T.p ? `Purchase (Ad สุดท้าย) <b>${fmtN(T.p)}</b> การซื้อ จาก ${fmtN(flow.filter(x => x.p).length)} แคมเปญ${sp[0] ? ` · กลุ่มที่ซื้อมากสุด <b>${esc(sp[0].seg)}</b> (${sp[0].p})` : ""}` : `ยังไม่มี Purchase ที่ Meta นับให้แคมเปญ MSG ในช่วงนี้`);
+  return {acc, period, filt, T, PT, prevM, lead, plead, GA, GF, trend, SEG, flow, list, F, filled, sel};
+}
+const cpShort = n => { const p = String(n).replace(/^(\[[^\]]+\])+\s*/, "").split(/\s+-\s+/); return p.slice(0, 2).join(" - ") + (campInfo(n).start ? " · " + campInfo(n).start : ""); };
+
+function rpSlides(D, opt){
+  const out = [], head = (t, sub) => `<div class="hd"><div class="k">Campaign Quality · ${esc(D.acc.name)} · ${esc(D.period)}${D.filt ? " · " + esc(D.filt) : ""}</div><h2>${t}</h2>${sub ? `<p class="sb">${sub}</p>` : ""}</div>`;
+  const T = D.T, PT = D.PT;
+  // 1 · cover + summary
+  const tile = (lb, v, s, d, col) => `<div class="tl" style="--c:${col}"><div class="lb">${lb}</div><div class="v">${v}</div><div class="s">${s}</div>${d ? `<div class="dl">${d} <small>เทียบเดือนก่อน</small></div>` : ""}</div>`;
+  out.push(`<div class="cv"><div class="cvl"><div class="k">ONE Surgery · รายงานแคมเปญ MSG</div><h1>Campaign Quality</h1>
+      <div class="who">${esc(D.acc.name)}</div><div class="per">${esc(D.period)}${D.filt ? ` · ${esc(D.filt)}` : ""}</div>
+      <div class="cvsrc">ข้อมูล: Meta Ads Manager (แชท, Purchase) + Lead Center (Qualified, Lost, Converted)<br>สร้างเมื่อ ${new Date().toLocaleDateString("th-TH", {day:"numeric", month:"short", year:"numeric"})}</div></div>
+    <div class="cvr"><div class="tls">
+      ${tile("แคมเปญ", fmtN(T.n), `${fmtN(T.sets)} Ad Set`, PT ? rpDelta(T.n, PT.n, "n") : "", RP.acc)}
+      ${tile("แชท (IB)", fmtN(T.ib), "ประมาณการจาก Meta", PT ? rpDelta(T.ib, PT.ib, "n") : "", "#6d6a5c")}
+      ${tile("Lead", D.lead ? fmtN(D.lead) : "-", "Qualified + Lost + Converted", PT && D.lead ? rpDelta(D.lead, D.plead, "n") : "", "#6d6a5c")}
+      ${tile("Qualified", D.lead ? rpPct(T.q, D.lead, 1) : "-", `${fmtN(T.q)} คน`, PT && D.lead && D.plead ? rpDelta(T.q / D.lead * 100, PT.q / D.plead * 100, "pt") : "", RP.Q)}
+      ${tile("Lost", D.lead ? rpPct(T.l, D.lead, 1) : "-", `${fmtN(T.l)} คน`, PT && D.lead && D.plead ? rpDelta(T.l / D.lead * 100, PT.l / D.plead * 100, "pt", true) : "", RP.L)}
+      ${tile("Converted · Ad แรก", fmtN(T.c), `${D.lead ? rpPct(T.c, D.lead, 1) + " ของ Lead · " : ""}Lead Center`, PT ? rpDelta(T.c, PT.c, "n") : "", RP.C)}
+      ${tile("Purchase · Ad สุดท้าย", fmtN(T.p), `${T.ib ? rpPct(T.p, T.ib, 2) + " ของแชท · " : ""}Ads Manager`, PT ? rpDelta(T.p, PT.p, "n") : "", RP.P)}
+    </div>
+    <div class="fd"><div class="ft">ประเด็นสำคัญ</div><ol>${D.F.map(f => `<li>${f}</li>`).join("")}</ol></div></div></div>`);
+  // 2 · lead quality + month by month, each % with its change from the month before (▲ / ▼ in points)
+  const tr = D.trend.slice(-6), mxIb = Math.max(1, ...tr.map(t => t.ib));
+  const chg = (cur, prev, unit, goodUp) => { if(cur == null || prev == null) return `<em class="ch z">–</em>`;
+    const d = cur - prev; if(Math.abs(d) < (unit === "จุด" ? .05 : .5)) return `<em class="ch z">เท่าเดิม</em>`;
+    const good = goodUp ? d > 0 : d < 0; return `<em class="ch ${good ? "g" : "b"}">${d > 0 ? "▲" : "▼"} ${Math.abs(d).toFixed(unit === "จุด" ? 1 : 0)}${unit === "จุด" ? " จุด" : "%"}</em>`; };
+  const pctOf = (v, t) => t ? v / t * 100 : null;
+  out.push(head("คุณภาพ Lead", "สัดส่วน Qualified / Lost / Converted จาก Lead ที่กรอกใน Lead Center · ▲▼ = เพิ่ม/ลดจากเดือนก่อน (สีเขียว = ดีขึ้น · สีแดง = แย่ลง)") + `
+    <div class="ql">
+      <div class="qbig">${rpQBar(T.q, T.l, T.c, 56)}
+        <div class="qn">${[["Qualified", T.q, RP.Q, "คุยต่อได้ / มีโอกาสซื้อ", PT && pctOf(PT.q, D.plead), true], ["Lost", T.l, RP.L, "ไม่สนใจ / ติดต่อไม่ได้", PT && pctOf(PT.l, D.plead), false], ["Converted", T.c, RP.C, "ซื้อแล้ว (Ad แรก)", PT && pctOf(PT.c, D.plead), true]].map(([n, v, c, s, pv, up]) =>
+          `<div><i style="background:${c}"></i><b>${D.lead ? (v / D.lead * 100).toFixed(1) + "%" : "-"}</b><span>${n} · ${fmtN(v)} คน ${PT && D.plead && D.lead ? chg(v / D.lead * 100, pv, "จุด", up) : ""}</span><small>${s}</small></div>`).join("")}</div>
+      </div>
+      <div class="qmean">${D.lead ? `ทุก <b>100</b> Lead → Qualified <b>${(T.q / D.lead * 100).toFixed(0)}</b> คน · Lost <b>${(T.l / D.lead * 100).toFixed(0)}</b> คน · Converted <b>${(T.c / D.lead * 100).toFixed(0)}</b> คน` : "ยังไม่ได้กรอก Lead ในช่วงนี้"}
+        ${PT && D.plead && D.lead ? `<br>เทียบ ${keyLabel(D.prevM.key)}: Qualified ${rpPct(PT.q, D.plead, 1)} → <b>${rpPct(T.q, D.lead, 1)}</b> · Lost ${rpPct(PT.l, D.plead, 1)} → <b>${rpPct(T.l, D.lead, 1)}</b>` : ""}</div>
+    </div>
+    <div class="trd"><div class="tt">รายเดือน${D.filt ? " (ตามตัวกรอง)" : ""}</div>
+      <div class="trh"><span>เดือน</span><span>แชท</span><span>เทียบเดือนก่อน</span><span class="r">Lead</span><span class="r">Qualified</span><span class="r">Lost</span><span class="r">Converted</span><span class="r">Purchase</span></div>
+      ${tr.map((t, i) => { const ld = t.q + t.l + t.c, pv = i ? tr[i - 1] : (D.trend[D.trend.length - tr.length - 1] || null), pl = pv ? pv.q + pv.l + pv.c : 0;
+        return `<div class="trr${D.sel.some(m => m.key === t.key) ? " on" : ""}"><span>${keyLabel(t.key)}</span>
+        ${rpIb(t.ib, mxIb)}<span>${pv && pv.ib ? chg(t.ib / pv.ib * 100, 100, "%", true) : `<em class="ch z">–</em>`}</span>
+        <span class="r">${ld ? fmtN(ld) : "-"}</span>
+        <span class="r"><b>${ld ? rpPct(t.q, ld, 1) : "-"}</b>${pv && ld && pl ? chg(t.q / ld * 100, pv.q / pl * 100, "จุด", true) : `<em class="ch z">–</em>`}</span>
+        <span class="r"><b>${ld ? rpPct(t.l, ld, 1) : "-"}</b>${pv && ld && pl ? chg(t.l / ld * 100, pv.l / pl * 100, "จุด", false) : `<em class="ch z">–</em>`}</span>
+        <span class="r c"><b>${fmtN(t.c)}</b>${ld ? `<small>${rpPct(t.c, ld, 1)}</small>` : ""}</span><span class="r p"><b>${fmtN(t.p)}</b></span></div>`; }).join("")}
+    </div>`);
+  // 3 · audience + funnel
+  const gRows = (G, colOf, subOf) => { const mx = Math.max(1, ...G.map(g => g.ib)); return `<div class="gh"><span></span><span>แชท</span><span>คุณภาพ Lead</span><span class="r">Lead</span><span class="r">Conv.</span><span class="r">Purch.</span></div>` +
+    G.map(g => { const ld = g.q + g.l + g.c; return `<div class="gr"><span class="nm"><i style="background:${colOf(g.k)}"></i><b>${g.k}</b><small>${subOf(g)}</small></span>
+      ${rpIb(g.ib, mx, colOf(g.k))}${rpQBar(g.q, g.l, g.c, 22)}
+      <span class="r">${ld ? fmtN(ld) : "-"}</span><span class="r c">${fmtN(g.c)}</span><span class="r p">${fmtN(g.p)}</span></div>`; }).join(""); };
+  const funC = k => (CP_FUN.find(x => x[0] === k) || CP_FUN[3])[1];
+  out.push(head("Audience และ Funnel", "Audience อ่านจากชื่อ Ad Set · Funnel อ่านจากชื่อแคมเปญ (TOF ดึงคนใหม่ · MOF คนที่เคยเห็น/ทัก · BOF ใกล้ซื้อ)") + `
+    <div class="two"><div class="bx"><div class="tt">ตาม Audience</div>${gRows(D.GA, cpAudColor, g => `${g.n} แคมเปญ · ${g.sets} Ad Set`)}</div>
+      <div class="bx"><div class="tt">ตาม Funnel</div>${gRows(D.GF, funC, g => `${(CP_FUN.find(x => x[0] === g.k) || CP_FUN[3])[2]} · ${g.n} แคมเปญ`)}</div></div>`);
+  // 4… · top 3 campaigns (by Lead) of each audience, two audiences per slide
+  const AU = D.GA.map(g => ({...g, top:D.list.filter(x => x.aud === g.k).slice(0, 3), all:D.list.filter(x => x.aud === g.k).length})).filter(g => g.top.length);
+  const mxC = Math.max(1, ...AU.flatMap(g => g.top.map(x => x.ib)));
+  const packs = []; { let cur = [], h = 0; AU.forEach(g => { const gh = 62 + g.top.length * 70; if(cur.length && h + gh > 600){ packs.push(cur); cur = []; h = 0; } cur.push(g); h += gh; }); if(cur.length) packs.push(cur); }
+  const apages = Math.max(1, packs.length);
+  const cRow = (x, i) => { const ci = campInfo(x.name); return `<div class="ctr"><span class="no">${i + 1}</span>
+    <span class="nm"><b>${esc(x.name)}</b><small><em class="rtg" style="background:${funC(x.fun)}">${x.fun}</em>${x.mixed ? `<em class="rtg" style="background:${cpAudColor(x.aud)}">ผสมหลาย Audience</em>` : ""}${ci.start ? "เริ่ม " + ci.start + " · " : ""}${x.sets.length} Ad Set</small></span>
+    ${rpIb(x.ib, mxC)}${rpQBar(x.q, x.l, x.c, 22)}
+    <span class="r">${x.lead ? fmtN(x.lead) : "-"}</span><span class="r c">${fmtN(x.c)}</span><span class="r p">${fmtN(x.p)}</span></div>`; };
+  for(let pi = 0; pi < apages; pi++){
+    const part = packs[pi] || [];
+    out.push(head(`แคมเปญ TOP 3 ของแต่ละ Audience${apages > 1 ? ` <small>${pi + 1}/${apages}</small>` : ""}`, `เรียงตาม Lead ในแต่ละกลุ่ม · ทั้งหมด ${fmtN(D.list.length)} แคมเปญ · แถบคุณภาพ = Qualified / Lost / Converted`) + `
+      <div class="ct"><div class="cth"><span>#</span><span>แคมเปญ</span><span>แชท</span><span>คุณภาพ Lead</span><span class="r">Lead</span><span class="r">Conv.</span><span class="r">Purch.</span></div>
+      ${part.map(g => { const ld = g.q + g.l + g.c; return `<div class="cah"><i style="background:${cpAudColor(g.k)}"></i><b>${g.k}</b>
+        <span>${g.top.length < g.all ? `TOP ${g.top.length} จาก ${g.all} แคมเปญ` : `${g.all} แคมเปญ`} · รวม ${fmtN(g.ib)} แชท · ${ld ? `${fmtN(ld)} Lead · Qualified ${rpPct(g.q, ld, 0)}` : "ยังไม่กรอก Lead"}${g.p ? ` · Purchase ${fmtN(g.p)}` : ""}</span></div>` + g.top.map(cRow).join(""); }).join("")}</div>`);
+  }
+  // buyers by segment
+  const sp = D.SEG.filter(o => o.p), tp = sp.reduce((t, o) => t + o.p, 0), mxp = Math.max(1, ...sp.map(o => o.p));
+  const segShow = (sp.length ? sp : D.SEG).slice(0, 9);
+  out.push(head("ลูกค้าซื้อจากกลุ่มเป้าหมายไหน", "นับ Purchase ราย Ad Set จาก Ads Manager (Ad สุดท้ายก่อนซื้อ) · กลุ่มอ่านจากชื่อ Ad Set") + `
+    <div class="sgt"><div class="rsgh"><span>กลุ่มเป้าหมาย</span><span>Purchase</span><span class="r">% ของการซื้อ</span><span class="r">แชท</span><span class="r">ซื้อต่อ 100 แชท</span></div>
+    ${segShow.map(o => `<div class="sgr"><span class="nm"><em class="rtg" style="background:${cpAudColor(o.aud)}">${o.aud}</em><b>${esc(o.seg)}</b><small>${o.n} Ad Set</small></span>
+      <span class="pb"><i style="width:${(o.p / mxp * 100).toFixed(1)}%;background:${cpAudColor(o.aud)}"></i><b>${o.p || "-"}</b></span>
+      <span class="r">${tp && o.p ? rpPct(o.p, tp, 0) : "-"}</span><span class="r">${fmtN(o.ib)}</span><span class="r">${o.ib ? (o.p / o.ib * 100).toFixed(2) : "-"}</span></div>`).join("")}
+    <div class="nt">${sp.length ? `รวม ${fmtN(tp)} การซื้อ จาก ${sp.length} กลุ่ม${D.SEG.length - sp.length ? ` · อีก ${D.SEG.length - sp.length} กลุ่มยังไม่มีการซื้อ` : ""}${sp.length > 9 ? ` · แสดง 9 กลุ่มแรก` : ""}` : "ยังไม่มีการซื้อในช่วงนี้ · แสดงกลุ่มที่มีแชทมากสุด"}</div></div>`);
+  // first ad → last ad
+  const starts = D.flow.filter(x => x.c > x.p).sort((a, b) => b.c - a.c), closes = D.flow.filter(x => x.p > x.c).sort((a, b) => b.p - a.p), both = D.flow.filter(x => x.p === x.c).sort((a, b) => b.p - a.p);
+  const col = (cls, title, desc, L) => `<div class="fc ${cls}"><div class="fh"><b>${title}</b><span>${L.length} แคมเปญ</span><small>${desc}</small></div>
+    ${L.slice(0, 6).map(x => `<div class="fi"><div class="fn">${esc(cpShort(x.name))}</div><div class="fsub"><span>${x.fun} · ${x.aud}</span><span><b class="c">แรก ${x.c}</b> → <b class="p">สุดท้าย ${x.p}</b></span></div></div>`).join("") || `<div class="fe">ไม่มี</div>`}
+    ${L.length > 6 ? `<div class="fe">อีก ${L.length - 6} แคมเปญ</div>` : ""}</div>`;
+  out.push(head("ลูกค้าที่ซื้อ เริ่มจากแคมเปญไหน · ปิดที่แคมเปญไหน", `Ad แรก = Converted (Lead Center) ${fmtN(T.c)} คน · Ad สุดท้าย = Purchase (Ads Manager) ${fmtN(T.p)} การซื้อ`) +
+    (D.flow.length ? `<div class="fl">${col("o", "เริ่มลูกค้า", "ลูกค้าทักครั้งแรกจากแคมเปญนี้ มากกว่าซื้อปิดที่นี่", starts)}${col("e", "ปิดการขาย", "เป็นแอดสุดท้ายก่อนซื้อ มากกว่าเริ่มที่นี่", closes)}${col("b", "ทั้งเริ่มและปิด", "เริ่มและปิดเท่ากัน", both)}</div>` : `<div class="emp">ยังไม่มีลูกค้าที่ซื้อในช่วงนี้</div>`));
+  // notes
+  out.push(head("คำอธิบายและข้อควรรู้") + `<div class="nts"><div class="bx"><div class="tt">ตัวเลขแต่ละช่องมาจากไหน</div>
+      <dl><dt>แชท (IB)</dt><dd>Messaging conversations started จาก Meta Ads Manager (ประมาณการ)</dd>
+      <dt>Qualified / Lost / Converted</dt><dd>กรอกจาก Lead Center ระดับแคมเปญ · Lead = 3 ช่องรวมกัน · % คิดจาก Lead</dd>
+      <dt>Ad แรก · Converted</dt><dd>แคมเปญที่ลูกค้าทักเข้ามาครั้งแรก แล้วซื้อ</dd>
+      <dt>Ad สุดท้าย · Purchase</dt><dd>omni_purchase ที่ Meta ให้เครดิต (1 วันหลังดู / 7 วันหลังคลิก)</dd>
+      <dt>ขอบเขต</dt><dd>เฉพาะ Ad Set ที่ยิงหาคนทักแชท (Optimization: Conversations) และมีค่าใช้จ่าย · ไม่รวม AWN.R / ThruPlay / LDP${D.acc.note ? ` · ${esc(D.acc.note)}` : ""}</dd></dl></div>
+    <div class="bx"><div class="tt">ทำไม Ad แรก กับ Ad สุดท้าย ไม่เท่ากัน</div><ol>
+      <li><b>ขั้นตอนไม่ครบ</b> สร้างคำสั่งซื้อแล้วแต่ลืมย้ายเป็น Converted · หรือลูกค้าจ่ายนอกแชท Meta</li>
+      <li><b>กดย้อนหลัง</b> Lead Center นับเดือนที่ลูกค้าเข้ามา · Ads Manager นับเดือนที่สร้างคำสั่งซื้อ</li>
+      <li><b>สร้างคำสั่งซื้อซ้ำ</b> ลูกค้าคนเดียวมี 2 คำสั่งซื้อ ฝั่ง Ads นับ 2 ฝั่ง Lead นับ 1</li>
+      <li><b>เกินเวลาที่ Meta นับ</b> ซื้อช้ากว่า 1 วันหลังดู / 7 วันหลังคลิก จะไม่นับให้แคมเปญไหน</li>
+      <li><b>มีแค่แคมเปญ MSG</b> ถ้าแอดแรกหรือสุดท้ายเป็นแคมเปญอื่น จะไม่อยู่ในรายงานนี้</li></ol>
+      <p class="ok">ยอดรวมทั้งเดือนควรใกล้กันถ้าทำงานครบ · รายแคมเปญไม่เท่ากันเป็นเรื่องปกติ</p></div></div>`);
+  if(opt && opt.noNotes) out.pop();
+  return out.map((h, i) => ({h, dark:!i}));
+}
+/* first slide of the all-pages report: one row per page, with the change from the month before */
+function rpOverview(Ds, mk, filt){
+  const ch = (c, p, pt, goodUp) => { if(c == null || p == null) return ""; const d = c - p; if(Math.abs(d) < (pt ? .05 : .5)) return `<em class="ch z">เท่าเดิม</em>`;
+    return `<em class="ch ${(goodUp ? d > 0 : d < 0) ? "g" : "b"}">${d > 0 ? "▲" : "▼"} ${Math.abs(d).toFixed(pt ? 1 : 0)}${pt ? " จุด" : "%"}</em>`; };
+  const pc = (v, t) => t ? v / t * 100 : null, tot = {ib:0, q:0, l:0, c:0, p:0, n:0};
+  const rows = Ds.map(({acc, D}) => { if(!D) return `<div class="ovr na"><span class="nm"><b>${esc(acc.name)}</b></span><span class="na2">ไม่มีข้อมูลเดือนนี้</span></div>`;
+    const T = D.T, P = D.PT, ld = D.lead, pl = D.plead; ["ib","q","l","c","p","n"].forEach(k => tot[k] += T[k]);
+    return `<div class="ovr"><span class="nm"><b>${esc(acc.name)}</b><small>${fmtN(T.n)} แคมเปญ${acc.note ? " · " + esc(acc.note) : ""}</small></span>
+      <span class="r"><b>${fmtN(T.ib)}</b>${P && P.ib ? ch(T.ib / P.ib * 100, 100, false, true) : ""}</span>
+      <span class="r"><b>${ld ? fmtN(ld) : "-"}</b></span>
+      <span class="r"><b>${ld ? (pc(T.q, ld)).toFixed(1) + "%" : "-"}</b>${P && ld && pl ? ch(pc(T.q, ld), pc(P.q, pl), true, true) : ""}</span>
+      <span class="r"><b>${ld ? (pc(T.l, ld)).toFixed(1) + "%" : "-"}</b>${P && ld && pl ? ch(pc(T.l, ld), pc(P.l, pl), true, false) : ""}</span>
+      <span class="r c"><b>${fmtN(T.c)}</b></span><span class="r p"><b>${fmtN(T.p)}</b></span></div>`; }).join("");
+  const tl = tot.q + tot.l + tot.c;
+  return {dark:true, h:`<div class="cv cvo"><div class="cvl"><div class="k">ONE Surgery · รายงานแคมเปญ MSG</div><h1>Campaign Quality</h1>
+      <div class="who">ทุกเพจ (${Ds.length})</div><div class="per">${mk === "all" ? "รวมทุกเดือน" : keyLabel(mk)}${filt ? " · " + esc(filt) : ""}</div>
+      <div class="cvsrc">ข้อมูล: Meta Ads Manager (แชท, Purchase) + Lead Center (Qualified, Lost, Converted)<br>สร้างเมื่อ ${new Date().toLocaleDateString("th-TH", {day:"numeric", month:"short", year:"numeric"})}</div></div>
+    <div class="cvr"><div class="ov"><div class="ft">ภาพรวมทุกเพจ <small>▲▼ เทียบเดือนก่อน · เขียว = ดีขึ้น · แดง = แย่ลง</small></div>
+      <div class="ovh"><span>เพจ</span><span class="r">แชท</span><span class="r">Lead</span><span class="r">Qualified</span><span class="r">Lost</span><span class="r">Converted</span><span class="r">Purchase</span></div>
+      ${rows}
+      <div class="ovr tot"><span class="nm"><b>รวม</b><small>${fmtN(tot.n)} แคมเปญ</small></span><span class="r"><b>${fmtN(tot.ib)}</b></span><span class="r"><b>${tl ? fmtN(tl) : "-"}</b></span>
+        <span class="r"><b>${tl ? (tot.q / tl * 100).toFixed(1) + "%" : "-"}</b></span><span class="r"><b>${tl ? (tot.l / tl * 100).toFixed(1) + "%" : "-"}</b></span><span class="r c"><b>${fmtN(tot.c)}</b></span><span class="r p"><b>${fmtN(tot.p)}</b></span></div>
+      <div class="ovn">หน้าถัดไปเป็นรายละเอียดทีละเพจ ตามลำดับในตาราง</div></div></div></div>`};
+}
+function openCpReport(){
+  const R = S._cpRep; if(!R || !S.camp){ toast("ยังไม่มีข้อมูลแคมเปญ"); return; }
+  let m = $("#rpModal");
+  if(!m){ m = document.createElement("div"); m.id = "rpModal"; m.innerHTML = `<div class="rpbar"><b>รายงาน Campaign Quality</b>
+      <div class="rpseg" id="rpScope"><button data-s="one" class="on">เพจนี้</button><button data-s="all">ทุกเพจรวมเล่มเดียว</button></div><span id="rpInfo"></span>
+      <button id="rpDl" class="rpbtn pri">ดาวน์โหลด PDF</button><button id="rpX" class="rpbtn" aria-label="ปิด">ปิด</button></div><div class="rpotp" id="rpOtp" hidden></div><div class="rpview" id="rpView"></div>`;
+    document.body.appendChild(m);
+    $("#rpX").onclick = () => { m.classList.remove("on"); document.body.style.overflow = ""; };
+    document.addEventListener("keydown", e => { if(e.key === "Escape" && m.classList.contains("on")) $("#rpX").click(); });
+    $("#rpDl").onclick = () => rpUnlocked() ? rpPdf() : rpOtpOpen();
+    $$("#rpScope button").forEach(b => b.onclick = () => { S.rpScope = b.dataset.s; rpBuild(); });
+    new ResizeObserver(rpFit).observe(m);
+  }
+  m.classList.add("on"); document.body.style.overflow = "hidden"; rpBuild();
+}
+function rpBuild(){
+  const R = S._cpRep, mk = S.cpMonth, scope = S.rpScope === "all" ? "all" : "one";
+  $$("#rpScope button").forEach(b => b.classList.toggle("on", b.dataset.s === scope));
+  const allBtn = $('#rpScope [data-s="all"]'); allBtn.textContent = `ทุกเพจรวมเล่มเดียว (${S.camp.length})`;
+  const filt = [R.af && "Audience: " + R.af, R.ff && "Funnel: " + R.ff].filter(Boolean).join(" · ");
+  let sl = [], info, name;
+  if(scope === "one"){
+    const D = rpData(R.acc, mk, R.af, R.ff); if(!D){ toast("ไม่มีข้อมูลเดือนนี้"); return; }
+    sl = rpSlides(D); info = `${D.acc.name} · ${D.period}${filt ? " · " + filt : ""}`; name = D.acc.name;
+  }else{
+    const Ds = S.camp.map(acc => ({acc, D: acc.months.length ? rpData(acc, mk, R.af, R.ff) : null}));
+    sl.push(rpOverview(Ds, mk, filt));
+    const withData = Ds.filter(x => x.D);
+    withData.forEach((x, i) => sl.push(...rpSlides(x.D, {noNotes: i < withData.length - 1})));
+    info = `ทุกเพจ · ${mk === "all" ? "รวมทุกเดือน" : keyLabel(mk)}${filt ? " · " + filt : ""}${Ds.length > withData.length ? ` · ${Ds.length - withData.length} เพจไม่มีข้อมูลเดือนนี้` : ""}`; name = "ทุกเพจ";
+  }
+  const n = sl.length;
+  $("#rpView").innerHTML = sl.map((x, i) => `<div class="rpw"><div class="rpsc"><section class="rps${x.dark ? " first" : ""}">${x.h}<div class="pf"><span>ONE Surgery · Campaign Quality Report</span><span>${i + 1} / ${n}</span></div></section></div></div>`).join("");
+  $("#rpInfo").textContent = `${info} · ${n} หน้า 16:9`;
+  S._rpName = `Campaign-Quality_${name.replace(/[^\wก-๙]+/g, "-").replace(/^-|-$/g, "")}_${mk === "all" ? "all" : mk}.pdf`;
+  $("#rpView").scrollTop = 0; rpFit();
+}
+/* ---- one-time code before export: the code is e-mailed by an Apps Script web app to a fixed address ---- */
+const RP_UNLOCK_MIN = 30;
+function rpUnlocked(){ let u = S.rpUnlockUntil || 0; try{ u = Math.max(u, +sessionStorage.getItem("rpUnlock") || 0); }catch(_){} return u > Date.now(); }
+function rpOtpUrl(){ return (CFG.otpUrl || DEFAULT_CFG.otpUrl || "").trim(); }
+function rpOtpCall(params){
+  const u = rpOtpUrl(); if(!/^https:\/\/script\.google(usercontent)?\.com\//.test(u)) return Promise.reject(new Error("NOURL"));
+  const q = Object.entries(params).map(([k, v]) => k + "=" + encodeURIComponent(v)).join("&");
+  return jsonpCall(cb => `${u}${u.includes("?") ? "&" : "?"}${q}&cb=${cb}&_=${Date.now()}`, 25000);
+}
+function rpOtpOpen(){
+  const el = $("#rpOtp"); el.hidden = false;
+  el.innerHTML = `<div class="ob"><b>ยืนยันตัวตนก่อนส่งออก</b><span>ระบบจะส่งรหัส 6 หลักไปที่อีเมลผู้ดูแล · รหัสใช้ได้ 10 นาที · ยืนยันแล้วส่งออกได้ ${RP_UNLOCK_MIN} นาที</span></div>
+    <button class="rpbtn pri" id="rpOtpSend" type="button">ส่งรหัสไปที่อีเมล</button>
+    <input id="rpOtpCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="รหัส 6 หลัก" aria-label="รหัส 6 หลัก">
+    <button class="rpbtn" id="rpOtpOk" type="button">ยืนยันและส่งออก</button><button class="rpbtn" id="rpOtpX" type="button">ยกเลิก</button>
+    <div class="om" id="rpOtpMsg" role="status"></div>`;
+  const msg = (t, bad) => { const m = $("#rpOtpMsg"); m.textContent = t; m.classList.toggle("bad", !!bad); };
+  const ERR = {NOURL:"ยังไม่ได้ตั้งค่าระบบส่งรหัส (Apps Script) · ติดต่อผู้ดูแล", NOACCESS:"ติดต่อระบบส่งรหัสไม่ได้ · ถ้าเปิดบนหน้า claude.ai ให้ใช้เวอร์ชัน GitHub", TIMEOUT:"ระบบส่งรหัสตอบช้าเกินไป ลองใหม่อีกครั้ง"};
+  $("#rpOtpX").onclick = () => { el.hidden = true; };
+  $("#rpOtpSend").onclick = async ev => { const b = ev.currentTarget; b.disabled = true; msg("กำลังส่งรหัส…");
+    try{ const r = await rpOtpCall({a:"send"});
+      if(r && r.ok){ msg(`ส่งรหัสแล้วที่ ${r.to || "อีเมลผู้ดูแล"} · เช็กกล่องจดหมาย (และ Spam)`); $("#rpOtpCode").focus(); setTimeout(() => { b.disabled = false; b.textContent = "ส่งรหัสอีกครั้ง"; }, 60000); return; }
+      msg(r && r.err === "wait" ? `เพิ่งส่งรหัสไป รออีก ${r.sec} วินาทีแล้วค่อยขอใหม่` : "ส่งรหัสไม่สำเร็จ", true);
+    }catch(e){ msg(ERR[e.message] || "ส่งรหัสไม่สำเร็จ", true); }
+    b.disabled = false; };
+  const ok = async () => { const c = ($("#rpOtpCode").value || "").replace(/\D/g, ""); if(c.length !== 6){ msg("กรอกรหัส 6 หลัก", true); return; }
+    const b = $("#rpOtpOk"); b.disabled = true; msg("กำลังตรวจรหัส…");
+    try{ const r = await rpOtpCall({a:"verify", code:c});
+      if(r && r.ok){ S.rpUnlockUntil = Date.now() + RP_UNLOCK_MIN * 60e3; try{ sessionStorage.setItem("rpUnlock", String(S.rpUnlockUntil)); }catch(_){}
+        el.hidden = true; toast("ยืนยันแล้ว · กำลังสร้าง PDF"); rpPdf(); return; }
+      msg(r && r.err === "wrong" ? `รหัสไม่ถูกต้อง · เหลืออีก ${r.left} ครั้ง` : r && r.err === "locked" ? "ใส่รหัสผิดเกิน 5 ครั้ง · ขอรหัสใหม่" : r && r.err === "expired" ? "รหัสหมดอายุหรือยังไม่ได้ขอ · กดส่งรหัสใหม่" : "ตรวจรหัสไม่สำเร็จ", true);
+    }catch(e){ msg(ERR[e.message] || "ตรวจรหัสไม่สำเร็จ", true); }
+    b.disabled = false; };
+  $("#rpOtpOk").onclick = ok; $("#rpOtpCode").onkeydown = e => { if(e.key === "Enter") ok(); };
+}
+function rpFit(){ const v = $("#rpView"); if(!v) return; const w = Math.min(v.clientWidth - 32, 1400), k = w / RP.W;
+  $$("#rpView .rpw").forEach(el => { el.style.width = w + "px"; el.style.height = RP.H * k + "px"; el.firstChild.style.transform = `scale(${k})`; }); }
+async function rpPdf(){
+  const b = $("#rpDl"); if(b.disabled) return; b.disabled = true; const t0 = b.textContent;
+  try{
+    b.textContent = "กำลังโหลดเครื่องมือ…";
+    await rpLoad("https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js");
+    await rpLoad("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js");
+    if(document.fonts && document.fonts.ready) await document.fonts.ready;
+    const {jsPDF} = window.jspdf, pdf = new jsPDF({orientation:"landscape", unit:"px", format:[RP.W, RP.H], hotfixes:["px_scaling"], compress:true});
+    const stage = document.createElement("div"); stage.className = "rpstage"; document.body.appendChild(stage);
+    const src = $$("#rpView .rps");
+    for(let i = 0; i < src.length; i++){
+      b.textContent = `กำลังสร้างหน้า ${i + 1}/${src.length}…`;
+      stage.innerHTML = ""; const el = src[i].cloneNode(true); stage.appendChild(el);
+      const cv = await html2canvas(el, {scale:1.5, backgroundColor:RP.bg, useCORS:true, logging:false, width:RP.W, height:RP.H, windowWidth:RP.W, windowHeight:RP.H, scrollX:0, scrollY:0});
+      if(i) pdf.addPage([RP.W, RP.H], "landscape");
+      pdf.addImage(cv.toDataURL("image/jpeg", .92), "JPEG", 0, 0, RP.W, RP.H, undefined, "FAST");
+    }
+    stage.remove();
+    const blob = pdf.output("blob"), name = S._rpName || "Campaign-Quality.pdf";
+    b.textContent = "กำลังบันทึก…";
+    const dl = window.claude && window.claude.use ? await Promise.race([window.claude.use("downloads").catch(() => null), new Promise(r => setTimeout(() => r(null), 3000))]) : null;
+    if(dl){ try{ await dl.save({filename:name, data:blob}); toast("บันทึก PDF แล้ว"); }catch(e){ if(!e || e.code !== "declined") toast("บันทึกไฟล์ไม่ได้ในหน้านี้"); } }
+    else{ pdf.save(name); toast("ดาวน์โหลด PDF แล้ว"); }
+  }catch(e){ toast(e && e.message === "LIB" ? "โหลดเครื่องมือสร้าง PDF ไม่ได้ · ตรวจอินเทอร์เน็ต" : "สร้าง PDF ไม่สำเร็จ"); $$(".rpstage").forEach(x => x.remove()); }
+  finally{ b.disabled = false; b.textContent = t0; }
+}
+
 /* "[NN][จมูก🔵] - TOF - EGM.MSG(LAL3%) - ABO - 190826 - S01" → stage TOF, audience LAL3%, start 19/08/26 */
 function campInfo(name){
   const parts = name.split(/\s+-\s+/), stage = (parts.find(p => /^(TOF|MOF|BOF)$/i.test(p)) || "").toUpperCase();
@@ -6723,7 +7134,7 @@ function cpAudience(set, camp){
    "[NN][จมูก🔵] - In - First jobber - B21 - 35 - 150826" → First jobber · "… - LAL3%.P - B25 - 45 - 190826 - S02" → LAL3%.P
    "… - RTG EGM30D B -25 - 45 - 210826" → RTG EGM30D · "… - BROAD - B25 - 45 - 070826" → Broad */
 function cpSegment(set, aud){
-  const parts = set.split(/\s+-\s+/).map(x => x.trim()).filter(Boolean).filter(x => !/^\[.*\]$/.test(x) && !/^(\[[^\]]+\])+$/.test(x));
+  const parts = set.split(/\s+-\s+/).map(x => x.trim().replace(/^(\[[^\]]+\])+\s*(?=\S)/, "")).filter(Boolean).filter(x => !/^\[.*\]$/.test(x) && !/^(\[[^\]]+\])+$/.test(x));
   const isMeta = x => /^[BFM]?\d{2}(\s*-\s*\d{2})?$|^\d{6,7}$|^S\d{1,2}$|^-?\d+$/i.test(x);
   const clean2 = x => x.replace(/\s+[BFM]\s*-?\d*$/i, "").trim();
   if(aud === "Interest"){ const i = parts.findIndex(x => /^(T-)?In$/i.test(x)); let v = i >= 0 ? parts[i + 1] : (parts.find(x => /^In[.\s]/i.test(x)) || parts[0]);
@@ -6767,7 +7178,7 @@ function renderCamp(){
   if(!S.camp){
     $("#cpHint").textContent = S.campErr ? "อ่านไฟล์แคมเปญไม่ได้ · ตรวจว่าแชร์แบบทุกคนที่มีลิงก์" : "กำลังโหลดข้อมูลแคมเปญ…";
     if(!S.campLoading){ S.campLoading = true;
-      getMcp().then(fetchCamp).then(d => { S.camp = d; S.campErr = ""; }).catch(e => { S.campErr = e && e.message || "ERR"; })
+      getMcp().then(fetchCamp).then(d => { S.camp = d; S.campAt = Date.now(); S.campErr = ""; }).catch(e => { S.campErr = e && e.message || "ERR"; })
         .finally(() => { S.campLoading = false; if(S.page === "camp") renderCamp(); }); }
     return;
   }
@@ -6802,6 +7213,8 @@ function renderCamp(){
   // previous month (same filters) for the % change pills
   const idx = months.findIndex(m => m.key === S.cpMonth), prevM = S.cpMonth !== "all" && idx > 0 ? months[idx - 1] : null;
   const PT = prevM ? cpSum(campMerge([prevM]).map(tagCamp).filter(x => (!af || x.aud === af) && (!ff || x.fun === ff))) : null;
+  S._cpRep = {acc, months, sel, T, PT, prevM, camps, allC, af, ff, tagCamp, filled};
+  $("#cpExport").onclick = openCpReport;
   const pill = (k, better) => PT && (k === "ib" || k === "p" || (prevM.filled && filled)) ? dpill(T[k], PT[k], better) : "";
   const fl = [af, ff].filter(Boolean).join(" · ");
   const cu = (v, d = 0, suf = "") => `<em class="cu" data-n="${v}" data-d="${d}" data-s="${suf}">${d ? (+v).toFixed(d) : fmtN(v)}${suf}</em>`;
@@ -7061,9 +7474,21 @@ function hideState(){ $("#state").hidden = true; $("#pages").style.display = "";
 function toast(t){ const el=$("#toast"); el.textContent=t; el.classList.add("on"); clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove("on"), 2200); }
 
 let loading = false, lastSig = "";
+/* Lead center and Campaign files are loaded once per visit; on the regular sync, re-read them when older than 15 minutes
+   (in the background: the old numbers stay on screen until the new ones arrive) */
+function refreshSide(){
+  const old = Date.now() - 15 * 60e3;
+  if(S.lead && !S.leadLoading && (S.leadAt || 0) < old){ S.leadLoading = true;
+    getMcp().then(fetchLeads).then(d => { if(d.some(p => p.rows.length)){ S.lead = d; S.leadAt = Date.now(); if(S.page === "lead") renderLead(); } })
+      .catch(() => {}).finally(() => { S.leadLoading = false; }); }
+  if(S.camp && !S.campLoading && (S.campAt || 0) < old){ S.campLoading = true;
+    getMcp().then(fetchCamp).then(d => { if(d.some(a => a.months.length)){ S.camp = d; S.campAt = Date.now(); if(S.page === "camp") renderCamp(); } })
+      .catch(() => {}).finally(() => { S.campLoading = false; }); }
+}
 async function load(manual){
   if(loading) return; loading = true;
   if(manual){ S.lead = null; if(S.page === "lead") setTimeout(renderLead, 0); S.camp = null; if(S.page === "camp") setTimeout(renderCamp, 0); }
+  else refreshSide();
   setSync("load", "กำลังซิงก์…");
   try{
     const mcp = await getMcp();
