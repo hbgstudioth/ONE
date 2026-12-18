@@ -7047,7 +7047,7 @@ function rpBuild(){
   $("#rpView").scrollTop = 0; rpFit();
 }
 /* ---- one-time code before export: the code is e-mailed by an Apps Script web app to a fixed address ---- */
-const RP_UNLOCK_MIN = 30;
+const RP_UNLOCK_MIN = 5;
 function rpUnlocked(){ let u = S.rpUnlockUntil || 0; try{ u = Math.max(u, +sessionStorage.getItem("rpUnlock") || 0); }catch(_){} return u > Date.now(); }
 function rpOtpUrl(){ return (CFG.otpUrl || DEFAULT_CFG.otpUrl || "").trim(); }
 function rpOtpCall(params){
