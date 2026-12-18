@@ -1121,8 +1121,12 @@ body[data-page="customers"] #presetSeg button[data-p="3m"]{display:none}
 .rpbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 18px;background:#fbf8ef;color:#26251f;border-bottom:1px solid #e6e0cf}
 .rpbar b{font-weight:600;font-size:15px}
 .rpotp{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 18px;background:#f3eedf;color:#26251f;border-bottom:1px solid #e6e0cf}
-.rpotp[hidden]{display:none}.rpotp .ob{display:flex;flex-direction:column;margin-right:auto;min-width:0}.rpotp .ob b{font-weight:600}.rpotp .ob span{font-size:12.5px;color:#7b7566}
+.rpotp[hidden]{display:none}
+#rpModal.locked #rpScope,#rpModal.locked #rpDl,#rpModal.locked #rpInfo{display:none}
+.rplock{margin:auto;max-width:520px;padding:28px 32px;border-radius:16px;background:rgba(251,248,239,.95);color:#26251f;text-align:center;font-size:15px;line-height:1.6}.rpotp .ob{display:flex;flex-direction:column;margin-right:auto;min-width:0}.rpotp .ob b{font-weight:600}.rpotp .ob span{font-size:12.5px;color:#7b7566}
 .rpotp input{font:inherit;font-size:18px;letter-spacing:.3em;width:170px;padding:7px 12px;border-radius:10px;border:1px solid #d9d2bd;background:#fff;color:#26251f;text-align:center}
+.rpotp input::placeholder{letter-spacing:normal;font-size:15px}
+#rpModal.locked #rpX{margin-left:auto}
 .rpotp .om{flex-basis:100%;font-size:13px;color:#4f7a2e;min-height:1em}.rpotp .om.bad{color:#a2452a}
 .rpseg{display:inline-flex;background:#efe9d8;border-radius:999px;padding:3px}.rpseg button{border:0;background:none;font:inherit;font-size:13px;padding:7px 14px;border-radius:999px;color:#5c584c;cursor:pointer;min-height:34px}
 .rpseg button.on{background:#fff;color:#26251f;font-weight:500;box-shadow:0 1px 3px rgba(0,0,0,.12)}.rpbar #rpInfo{color:#7b7566;font-size:13px;flex:1;min-width:0}
@@ -1136,7 +1140,11 @@ body[data-page="customers"] #presetSeg button[data-p="3m"]{display:none}
   font-family:"Kanit","Sukhumvit Set","Noto Sans Thai",system-ui,sans-serif;font-weight:300;font-size:20px;line-height:1.4}
 .rps *{box-sizing:border-box}
 .rps b{font-weight:500}.rps small{font-size:.8em}
-.rps .hd{margin-bottom:26px}.rps .hd .k{font-size:17px;color:#7b7566}
+.rps .hd{margin-bottom:26px}
+.rps.pgc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:14px;background:var(--pc)}
+.rps .pgb{position:absolute;top:44px;right:72px;display:flex;align-items:center;gap:12px;padding:10px 24px 10px 18px;border-radius:999px;background:var(--pc);color:#fff;font-size:28px;font-weight:500;line-height:1.2;max-width:620px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rps .pgb i{width:14px;height:14px;border-radius:50%;background:#fff;flex:none}
+.rps .pf b{font-weight:500;color:var(--pc,#7b7566)}.rps .hd .k{font-size:17px;color:#7b7566}
 .rps h2{font-size:42px;font-weight:500;line-height:1.1;margin:6px 0 0}.rps h2 small{font-size:22px;color:#7b7566;font-weight:300}
 .rps .sb{margin:8px 0 0;font-size:18px;color:#7b7566}
 .rps .pf{position:absolute;left:72px;right:72px;bottom:26px;display:flex;justify-content:space-between;font-size:14px;color:#9a9484;border-top:1px solid #e6e0cf;padding-top:10px}
@@ -1151,7 +1159,7 @@ body[data-page="customers"] #presetSeg button[data-p="3m"]{display:none}
 .rps.first{background:#26291b;color:#f4f0e2;padding:0}
 .rps.first .pf{color:#8f907a;border-color:#3d4130}
 .rps .cv{display:grid;grid-template-columns:520px 1fr;height:100%}
-.rps .cvl{background:#5e662d;padding:72px 56px;display:flex;flex-direction:column}
+.rps .cvl{background:var(--pc,#5e662d);padding:72px 56px;display:flex;flex-direction:column}
 .rps .cvl .k{font-size:18px;color:#dfe3c4}.rps .cvl h1{font-size:64px;font-weight:500;line-height:1.05;margin:16px 0 28px;color:#fff}
 .rps .cvl .who{font-size:34px;font-weight:500;color:#fff}.rps .cvl .per{font-size:24px;color:#eef0dc;margin-top:6px}
 .rps .cvl .cvsrc{margin-top:auto;margin-bottom:40px;font-size:15px;color:#d5d9b8;line-height:1.6}
@@ -6830,6 +6838,7 @@ function rpQBar(q, l, c, h = 22){
 /* chats as a bar on its own track + the number beside it (never overlapping, however wide the number) */
 function rpIb(v, mx, col){ return `<span class="ib"><span class="ibt"><i style="width:${(v / mx * 100).toFixed(1)}%${col ? ";background:" + col : ""}"></i></span><b>${fmtN(v)}</b></span>`; }
 /* same tagging as the page: dominant audience of the ad sets (by chats) and funnel from the campaign name */
+const RP_PGC = ["#5e662d", "#8a6a43", "#356e6b", "#b5654a", "#7d5a8a"];   // same order as the page buttons
 function rpTag(x){ const a = {}; x.sets.forEach(st => { const k = cpAudience(st.name, x.name); a[k] = (a[k] || 0) + st.ib + .001; });
   const aud = Object.entries(a).sort((p, q) => q[1] - p[1])[0]; return {...x, aud: aud ? aud[0] : cpAudience("", x.name), mixed:Object.keys(a).length > 1, fun:cpFunnel(x.name)}; }
 /* everything one account's report needs, for month key mk ("all" = every month) and the audience / funnel filters */
@@ -6871,7 +6880,8 @@ function rpData(acc, mk, af, ff){
 const cpShort = n => { const p = String(n).replace(/^(\[[^\]]+\])+\s*/, "").split(/\s+-\s+/); return p.slice(0, 2).join(" - ") + (campInfo(n).start ? " · " + campInfo(n).start : ""); };
 
 function rpSlides(D, opt){
-  const out = [], head = (t, sub) => `<div class="hd"><div class="k">Campaign Quality · ${esc(D.acc.name)} · ${esc(D.period)}${D.filt ? " · " + esc(D.filt) : ""}</div><h2>${t}</h2>${sub ? `<p class="sb">${sub}</p>` : ""}</div>`;
+  // every slide carries the page name in a large coloured badge (top right) and a coloured edge, so pages never get mixed up
+  const out = [], head = (t, sub) => `<div class="pgb"><i></i>${esc(D.acc.name)}</div><div class="hd"><div class="k">Campaign Quality · ${esc(D.period)}${D.filt ? " · " + esc(D.filt) : ""}</div><h2>${t}</h2>${sub ? `<p class="sb">${sub}</p>` : ""}</div>`;
   const T = D.T, PT = D.PT;
   // 1 · cover + summary
   const tile = (lb, v, s, d, col) => `<div class="tl" style="--c:${col}"><div class="lb">${lb}</div><div class="v">${v}</div><div class="s">${s}</div>${d ? `<div class="dl">${d} <small>เทียบเดือนก่อน</small></div>` : ""}</div>`;
@@ -6969,7 +6979,8 @@ function rpSlides(D, opt){
       <li><b>มีแค่แคมเปญ MSG</b> ถ้าแอดแรกหรือสุดท้ายเป็นแคมเปญอื่น จะไม่อยู่ในรายงานนี้</li></ol>
       <p class="ok">ยอดรวมทั้งเดือนควรใกล้กันถ้าทำงานครบ · รายแคมเปญไม่เท่ากันเป็นเรื่องปกติ</p></div></div>`);
   if(opt && opt.noNotes) out.pop();
-  return out.map((h, i) => ({h, dark:!i}));
+  const pc = RP_PGC[Math.max(0, (S.camp || []).findIndex(a => a.name === D.acc.name)) % RP_PGC.length];
+  return out.map((h, i) => ({h, dark:!i, pc, page:D.acc.name}));
 }
 /* first slide of the all-pages report: one row per page, with the change from the month before */
 function rpOverview(Ds, mk, filt){
@@ -7004,11 +7015,14 @@ function openCpReport(){
     document.body.appendChild(m);
     $("#rpX").onclick = () => { m.classList.remove("on"); document.body.style.overflow = ""; };
     document.addEventListener("keydown", e => { if(e.key === "Escape" && m.classList.contains("on")) $("#rpX").click(); });
-    $("#rpDl").onclick = () => rpUnlocked() ? rpPdf() : rpOtpOpen();
+    $("#rpDl").onclick = () => rpUnlocked() ? rpPdf() : openCpReport();
     $$("#rpScope button").forEach(b => b.onclick = () => { S.rpScope = b.dataset.s; rpBuild(); });
     new ResizeObserver(rpFit).observe(m);
   }
-  m.classList.add("on"); document.body.style.overflow = "hidden"; rpBuild();
+  m.classList.add("on"); document.body.style.overflow = "hidden";
+  // the preview (and the PDF) open only after the e-mailed code was entered
+  if(rpUnlocked()){ m.classList.remove("locked"); $("#rpOtp").hidden = true; rpBuild(); }
+  else{ m.classList.add("locked"); $("#rpView").innerHTML = `<div class="rplock">ใส่รหัสที่ส่งไปทางอีเมลก่อน จึงจะเห็นตัวอย่างรายงานและดาวน์โหลด PDF ได้</div>`; rpOtpOpen(); }
 }
 function rpBuild(){
   const R = S._cpRep, mk = S.cpMonth, scope = S.rpScope === "all" ? "all" : "one";
@@ -7027,7 +7041,7 @@ function rpBuild(){
     info = `ทุกเพจ · ${mk === "all" ? "รวมทุกเดือน" : keyLabel(mk)}${filt ? " · " + filt : ""}${Ds.length > withData.length ? ` · ${Ds.length - withData.length} เพจไม่มีข้อมูลเดือนนี้` : ""}`; name = "ทุกเพจ";
   }
   const n = sl.length;
-  $("#rpView").innerHTML = sl.map((x, i) => `<div class="rpw"><div class="rpsc"><section class="rps${x.dark ? " first" : ""}">${x.h}<div class="pf"><span>ONE Surgery · Campaign Quality Report</span><span>${i + 1} / ${n}</span></div></section></div></div>`).join("");
+  $("#rpView").innerHTML = sl.map((x, i) => `<div class="rpw"><div class="rpsc"><section class="rps${x.dark ? " first" : ""}${x.pc ? " pgc" : ""}"${x.pc ? ` style="--pc:${x.pc}"` : ""}>${x.h}<div class="pf"><span>ONE Surgery · Campaign Quality Report${x.page ? " · <b>" + esc(x.page) + "</b>" : ""}</span><span>${i + 1} / ${n}</span></div></section></div></div>`).join("");
   $("#rpInfo").textContent = `${info} · ${n} หน้า 16:9`;
   S._rpName = `Campaign-Quality_${name.replace(/[^\wก-๙]+/g, "-").replace(/^-|-$/g, "")}_${mk === "all" ? "all" : mk}.pdf`;
   $("#rpView").scrollTop = 0; rpFit();
@@ -7043,14 +7057,14 @@ function rpOtpCall(params){
 }
 function rpOtpOpen(){
   const el = $("#rpOtp"); el.hidden = false;
-  el.innerHTML = `<div class="ob"><b>ยืนยันตัวตนก่อนส่งออก</b><span>ระบบจะส่งรหัส 6 หลักไปที่อีเมลผู้ดูแล · รหัสใช้ได้ 10 นาที · ยืนยันแล้วส่งออกได้ ${RP_UNLOCK_MIN} นาที</span></div>
+  el.innerHTML = `<div class="ob"><b>ยืนยันตัวตนก่อนส่งออก</b><span>ระบบจะส่งรหัส 6 หลักไปที่อีเมลผู้ดูแล · รหัสใช้ได้ 10 นาที · ยืนยันแล้วดูตัวอย่างและส่งออกได้ ${RP_UNLOCK_MIN} นาที</span></div>
     <button class="rpbtn pri" id="rpOtpSend" type="button">ส่งรหัสไปที่อีเมล</button>
     <input id="rpOtpCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="รหัส 6 หลัก" aria-label="รหัส 6 หลัก">
-    <button class="rpbtn" id="rpOtpOk" type="button">ยืนยันและส่งออก</button><button class="rpbtn" id="rpOtpX" type="button">ยกเลิก</button>
+    <button class="rpbtn" id="rpOtpOk" type="button">ยืนยันรหัส</button><button class="rpbtn" id="rpOtpX" type="button">ยกเลิก</button>
     <div class="om" id="rpOtpMsg" role="status"></div>`;
   const msg = (t, bad) => { const m = $("#rpOtpMsg"); m.textContent = t; m.classList.toggle("bad", !!bad); };
   const ERR = {NOURL:"ยังไม่ได้ตั้งค่าระบบส่งรหัส (Apps Script) · ติดต่อผู้ดูแล", NOACCESS:"ติดต่อระบบส่งรหัสไม่ได้ · ถ้าเปิดบนหน้า claude.ai ให้ใช้เวอร์ชัน GitHub", TIMEOUT:"ระบบส่งรหัสตอบช้าเกินไป ลองใหม่อีกครั้ง"};
-  $("#rpOtpX").onclick = () => { el.hidden = true; };
+  $("#rpOtpX").onclick = () => { el.hidden = true; if($("#rpModal").classList.contains("locked")) $("#rpX").click(); };
   $("#rpOtpSend").onclick = async ev => { const b = ev.currentTarget; b.disabled = true; msg("กำลังส่งรหัส…");
     try{ const r = await rpOtpCall({a:"send"});
       if(r && r.ok){ msg(`ส่งรหัสแล้วที่ ${r.to || "อีเมลผู้ดูแล"} · เช็กกล่องจดหมาย (และ Spam)`); $("#rpOtpCode").focus(); setTimeout(() => { b.disabled = false; b.textContent = "ส่งรหัสอีกครั้ง"; }, 60000); return; }
@@ -7061,7 +7075,7 @@ function rpOtpOpen(){
     const b = $("#rpOtpOk"); b.disabled = true; msg("กำลังตรวจรหัส…");
     try{ const r = await rpOtpCall({a:"verify", code:c});
       if(r && r.ok){ S.rpUnlockUntil = Date.now() + RP_UNLOCK_MIN * 60e3; try{ sessionStorage.setItem("rpUnlock", String(S.rpUnlockUntil)); }catch(_){}
-        el.hidden = true; toast("ยืนยันแล้ว · กำลังสร้าง PDF"); rpPdf(); return; }
+        el.hidden = true; $("#rpModal").classList.remove("locked"); toast("ยืนยันแล้ว"); rpBuild(); return; }
       msg(r && r.err === "wrong" ? `รหัสไม่ถูกต้อง · เหลืออีก ${r.left} ครั้ง` : r && r.err === "locked" ? "ใส่รหัสผิดเกิน 5 ครั้ง · ขอรหัสใหม่" : r && r.err === "expired" ? "รหัสหมดอายุหรือยังไม่ได้ขอ · กดส่งรหัสใหม่" : "ตรวจรหัสไม่สำเร็จ", true);
     }catch(e){ msg(ERR[e.message] || "ตรวจรหัสไม่สำเร็จ", true); }
     b.disabled = false; };
